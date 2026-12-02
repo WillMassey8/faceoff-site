@@ -33,7 +33,7 @@ body.gold .score{color:#FFD83A;text-shadow:0 6px 0 #d99500,0 12px 0 rgba(0,0,0,.
 const q=new URLSearchParams(location.search);
 const s=Math.max(0,Math.min(5,+(q.get('s')||0))), k=q.get('k')||'0', generic=q.get('g')==='1';
 const CHIP=['','','','NICE ONE','SO CLOSE','PERFECT!'];
-const DARE=s===5?"See if you can match me!":"See if you can beat me!";
+const DARE=s===5?"I bet you can't beat me!":"See if you can beat me!";
 const tiger=s>=4?'tiger_victory':'tiger_flex';
 document.getElementById('tiger').src='art/'+tiger+'.webp';
 if(s>=4)document.body.classList.add('big'); if(s===5)document.body.classList.add('gold');

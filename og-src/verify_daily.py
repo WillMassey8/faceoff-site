@@ -10,7 +10,7 @@ for s in range(6):
         g = lambda p: (re.search(r'<meta property="og:%s" content="([^"]*)"' % p, h) or [None, None])[1]
         img = g("image")
         ok = g("url") == f"{ORIGIN}/d/{s}-{k}/" and img == f"{ORIGIN}/og/d/{s}-{k}.jpg" and g("title").startswith(f"{s}/5 on the Daily Duel! ")
-        ok = ok and "🔥" not in g("title") and not re.search(r"\d+ day|streak|#", g("title")) and g("title") == f"{s}/5 on the Daily Duel! " + ("See if you can match me!" if s == 5 else "See if you can beat me!") and "<script" in h and 'data-page="daily"' in h
+        ok = ok and "🔥" not in g("title") and not re.search(r"\d+ day|streak|#", g("title")) and g("title") == f"{s}/5 on the Daily Duel! " + ("I bet you can't beat me!" if s == 5 else "See if you can beat me!") and "<script" in h and 'data-page="daily"' in h
         f = f"{root}/og/d/{s}-{k}.jpg"
         ok = ok and os.path.exists(f) and Image.open(f).size == (1200, 630) and os.path.getsize(f) < 300_000
         if not ok: bad += 1; print("BAD", s, k)

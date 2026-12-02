@@ -1,0 +1,9 @@
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin.woff2);font-weight:300 700}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin.woff2);font-weight:200 1000}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:630px;overflow:hidden;font-family:Nunito,sans-serif;color:#fff;position:relative}
+.fr{font-family:Fredoka,sans-serif;font-weight:700}
+.tile{width:74px;height:74px;border-radius:18px;border:5px solid rgba(255,255,255,.92);display:inline-block;margin-right:12px;box-shadow:0 8px 0 rgba(0,0,0,.22)}
+.g{background:#58CC02}.r{background:#FF4B4B}.n{background:#E5E5E5}
+.brand{position:absolute;left:56px;top:40px;font-family:Fredoka;font-weight:700;font-size:38px;letter-spacing:1px}
+.pill{display:inline-block;border-radius:999px;padding:8px 22px;font-weight:900;font-size:30px}

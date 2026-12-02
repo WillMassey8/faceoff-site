@@ -1,0 +1,25 @@
+/* Share landing pages (c/ and d/) and the home hero. Mobile-first, works with JS off. */
+@font-face { font-family: Fredoka; src: url(../assets/fonts/fredoka-latin.woff2); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Nunito; src: url(../assets/fonts/nunito-latin.woff2); font-weight: 200 1000; font-display: swap; }
+body.land { background: #3561E8; color: #fff; font-family: Nunito, -apple-system, system-ui, sans-serif; text-align: center; }
+body.land.night { background: radial-gradient(circle at 30% 20%, #1d2a6b 0%, #07091a 75%); }
+.land a { color: inherit; }
+.land main { max-width: 26rem; padding: 0 1.25rem 2rem; }
+.land .fr { font-family: Fredoka, sans-serif; font-weight: 700; }
+.land .wordmark { font-family: Fredoka, sans-serif; font-weight: 700; letter-spacing: 1px; font-size: 1.1rem; padding-top: 1.1rem; }
+.land .kick { color: #FFC800; font-family: Fredoka, sans-serif; font-weight: 700; letter-spacing: .12em; font-size: 1rem; margin: 1.1rem 0 0; }
+.land h1 { font-family: Fredoka, sans-serif; font-weight: 700; font-size: 2.6rem; line-height: 1; margin: .3rem 0 0; text-shadow: 0 4px 0 rgba(0,0,0,.2); }
+.land .mascot-big { display: block; margin: .4rem auto 0; height: 15rem; width: auto; }
+.land .score { font-family: Fredoka, sans-serif; font-weight: 700; font-size: 4.2rem; line-height: .95; margin: 0; text-shadow: 0 5px 0 rgba(0,0,0,.2); }
+.land .score small { display: block; font-size: .95rem; letter-spacing: .12em; opacity: .9; text-shadow: none; }
+.tiles { display: flex; justify-content: center; gap: .4rem; margin: .8rem 0 0; min-height: 2.1rem; }
+.tile { width: 2.1rem; height: 2.1rem; border-radius: .55rem; border: 3px solid rgba(255,255,255,.92); background: rgba(255,255,255,.18); box-shadow: 0 4px 0 rgba(0,0,0,.22); }
+.tile.w { background: #58CC02; } .tile.l { background: #FF4B4B; } .tile.d { background: #E5E5E5; }
+.land .line { font-weight: 900; font-size: 1.05rem; margin: .9rem 0 0; }
+.land .cta { display: block; margin: 1.1rem 0 0; background: #FFC800; color: #3d2a00; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 1.35rem; padding: .85rem 1rem; border-radius: 1rem; box-shadow: 0 5px 0 #D9A600; text-decoration: none; text-transform: uppercase; letter-spacing: .03em; }
+.land .cta:hover { text-decoration: none; }
+.land .alt { display: none; margin: .9rem 0 0; background: rgba(0,0,0,.25); color: #fff; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 1.05rem; padding: .7rem 1rem; border-radius: 1rem; text-decoration: none; }
+.land .alt.show { display: block; }
+.land .fine { font-size: .8rem; font-weight: 800; opacity: .85; margin: .8rem 0 0; }
+.land footer { border-top: 0; justify-content: center; color: rgba(255,255,255,.75); }
+.land footer a { color: rgba(255,255,255,.9); }

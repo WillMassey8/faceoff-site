@@ -64,7 +64,7 @@ const page = (s, k) => {
     <p class="score"><span>${s}/5</span>${k > 0 ? `<small>🔥 ${label(k)} day streak</small>` : ""}</p>
     <div class="tiles" aria-label="${s} of 5 correct">${tiles}</div>
     <p class="line">${dare} Same 5 questions for everyone.</p>
-    <a class="cta" id="store" href="https://apps.apple.com/us/app/sports-crack/id6833343252?ct=daily&amp;mt=8">Play today's Daily Duel · free</a>
+    <a class="cta" id="store" href="https://apps.apple.com/us/app/sports-crack/id6833343252?ct=daily&amp;mt=8">Play the Daily Duel · free</a>
     <p class="fine">Free on iPhone. Sports Crack is not affiliated with, endorsed by, or sponsored by any league, team or player.</p>
   </main>
   <footer>

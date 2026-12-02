@@ -41,8 +41,6 @@
     }
   } else if (page === "daily") {
     setStore("daily");
-    var n = parseInt(q.get("n") || "", 10);
-    if (n > 0 && n < 100000) $("daily-n").textContent = "#" + n;
   } else {
     setStore("site");
   }

@@ -6,19 +6,19 @@ body.big .rays{opacity:1}
 body.big .glow{opacity:1}
 .brand{position:absolute;left:58px;top:38px;font-family:Fredoka;font-weight:700;font-size:36px;letter-spacing:.14em;color:#FFD21F}
 .brand b{color:#fff;opacity:.85;font-weight:700}
-.score{position:absolute;left:44px;top:62px;font-family:Fredoka;font-weight:700;font-size:360px;line-height:1;letter-spacing:-.03em;color:#fff;text-shadow:0 12px 0 rgba(0,0,0,.28)}
+.score{position:absolute;left:44px;top:44px;font-family:Fredoka;font-weight:700;font-size:320px;line-height:1;letter-spacing:-.03em;color:#fff;text-shadow:0 12px 0 rgba(0,0,0,.28)}
 body.gold .score{color:#FFD83A;text-shadow:0 6px 0 #d99500,0 12px 0 rgba(0,0,0,.28),0 22px 26px rgba(0,0,0,.3)}
 .score small{font-size:.5em;opacity:.8;letter-spacing:0}
-.chip{position:absolute;left:60px;top:352px;font-family:Fredoka;font-weight:700;font-size:44px;letter-spacing:.06em;color:#3d2a00;background:#FFD21F;padding:6px 26px 8px;border-radius:16px;box-shadow:0 6px 0 #c99a00;transform:rotate(-3deg)}
-.tiles{position:absolute;left:58px;top:440px;display:flex;gap:14px}
+.chip{position:absolute;left:60px;top:300px;font-family:Fredoka;font-weight:700;font-size:44px;letter-spacing:.06em;color:#3d2a00;background:#FFD21F;padding:6px 26px 8px;border-radius:16px;box-shadow:0 6px 0 #c99a00;transform:rotate(-3deg)}
+.tiles{position:absolute;left:58px;top:384px;display:flex;gap:14px}
 .t{width:92px;height:92px;border-radius:22px;border:6px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 .t.g{background:#58CC02}
 .t.x{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);box-shadow:none}
 .t svg{width:54px;height:54px}
-.bar{position:absolute;left:58px;bottom:34px;display:flex;gap:18px;align-items:center}
+.bar{position:absolute;left:58px;top:496px;display:flex;flex-direction:column-reverse;gap:12px;align-items:flex-start}
 .streak{font-family:Fredoka;font-weight:700;font-size:40px;color:#fff;background:linear-gradient(#ff9a1a,#ff6a00);padding:6px 24px 8px 18px;border-radius:999px;box-shadow:0 6px 0 #b34700;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .streak i{font-style:normal;font-size:44px;font-family:"Noto Color Emoji"}
-.dare{font-family:Fredoka;font-weight:700;font-size:40px;color:#fff;white-space:nowrap;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.dare{font-family:Fredoka;font-weight:700;font-size:46px;color:#fff;white-space:nowrap;text-shadow:0 4px 0 rgba(0,0,0,.25);line-height:1}
 .tiger{position:absolute;right:-20px;bottom:-70px;height:680px}
 .conf{position:absolute;border-radius:3px}
 </style></head><body>
@@ -32,8 +32,8 @@ body.gold .score{color:#FFD83A;text-shadow:0 6px 0 #d99500,0 12px 0 rgba(0,0,0,.
 <script>
 const q=new URLSearchParams(location.search);
 const s=Math.max(0,Math.min(5,+(q.get('s')||0))), k=q.get('k')||'0', generic=q.get('g')==='1';
-const CHIP=['BET YOU CAN BEAT ME','BET YOU CAN BEAT ME','BET YOU CAN BEAT ME','NICE ONE','SO CLOSE','PERFECT!'];
-const DARE=s<=2?"Bet you can beat me!":"Can you beat me?";
+const CHIP=['','','','NICE ONE','SO CLOSE','PERFECT!'];
+const DARE=s===5?"See if you can match me!":"See if you can beat me!";
 const tiger=s>=4?'tiger_victory':'tiger_flex';
 document.getElementById('tiger').src='art/'+tiger+'.webp';
 if(s>=4)document.body.classList.add('big'); if(s===5)document.body.classList.add('gold');

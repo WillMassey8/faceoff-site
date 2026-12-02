@@ -14,15 +14,13 @@ const STREAKS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 30, 50];
 const ORIGIN = "https://willmassey8.github.io/faceoff-site";
 const only = process.env.ONLY; // e.g. "5-3,4-0" to render a subset
 
-const titleFor = (s, k) => {
-  const base = s === 5 ? "5/5 on the Daily Duel" : `${s}/5 on the Daily Duel`;
-  return k > 0 ? `${base} 🔥${k}${k >= 10 && STREAKS.includes(k) && k !== 10 ? "+" : k === 10 ? "+" : ""}. ${s <= 2 ? "Bet you can beat me" : "Can you beat me?"}` : `${base}. ${s <= 2 ? "Bet you can beat me" : "Can you beat me?"}`;
-};
+// Plain words only (Will): score + Daily Duel + the dare. The streak shows on the image, never in the title.
+const titleFor = (s) => `${s}/5 on the Daily Duel. ${s <= 2 ? "Bet you can beat me!" : "Can you beat me?"}`;
 const headline = (s) => (s === 5 ? "Perfect score!" : s === 4 ? "So close to perfect!" : s === 3 ? "Nice run!" : "I'm warming up.");
 const label = (k) => (k >= 10 ? `${k}+` : String(k));
 
 const page = (s, k) => {
-  const t = titleFor(s, k);
+  const t = titleFor(s);
   const dare = s <= 2 ? "Bet you can beat me." : "Can you beat me?";
   const url = `${ORIGIN}/d/${s}-${k}/`;
   const img = `${ORIGIN}/og/d/${s}-${k}.jpg`;

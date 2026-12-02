@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:radial-gradient(circle at 30% 35%,#2455c9 0%,#14307f 45%,#0a1a4e 100%)}
+.rays{position:absolute;inset:-300px;background:repeating-conic-gradient(from 0deg at 62% 55%,rgba(255,255,255,.07) 0 7deg,transparent 7deg 18deg);opacity:0}
+body.big .rays{opacity:1}
+.glow{position:absolute;right:60px;top:80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,31,.45),transparent 65%);opacity:.0}
+body.big .glow{opacity:1}
+.brand{position:absolute;left:58px;top:38px;font-family:Fredoka;font-weight:700;font-size:36px;letter-spacing:.14em;color:#FFD21F}
+.brand b{color:#fff;opacity:.85;font-weight:700}
+.score{position:absolute;left:44px;top:62px;font-family:Fredoka;font-weight:700;font-size:360px;line-height:1;letter-spacing:-.03em;color:#fff;text-shadow:0 12px 0 rgba(0,0,0,.28)}
+body.gold .score{color:#FFD83A;text-shadow:0 6px 0 #d99500,0 12px 0 rgba(0,0,0,.28),0 22px 26px rgba(0,0,0,.3)}
+.score small{font-size:.5em;opacity:.8;letter-spacing:0}
+.chip{position:absolute;left:60px;top:352px;font-family:Fredoka;font-weight:700;font-size:44px;letter-spacing:.06em;color:#3d2a00;background:#FFD21F;padding:6px 26px 8px;border-radius:16px;box-shadow:0 6px 0 #c99a00;transform:rotate(-3deg)}
+.tiles{position:absolute;left:58px;top:440px;display:flex;gap:14px}
+.t{width:92px;height:92px;border-radius:22px;border:6px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.t.g{background:#58CC02}
+.t.x{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);box-shadow:none}
+.t svg{width:54px;height:54px}
+.bar{position:absolute;left:58px;bottom:34px;display:flex;gap:18px;align-items:center}
+.streak{font-family:Fredoka;font-weight:700;font-size:40px;color:#fff;background:linear-gradient(#ff9a1a,#ff6a00);padding:6px 24px 8px 18px;border-radius:999px;box-shadow:0 6px 0 #b34700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.streak i{font-style:normal;font-size:44px;font-family:"Noto Color Emoji"}
+.dare{font-family:Fredoka;font-weight:700;font-size:40px;color:#fff;white-space:nowrap;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tiger{position:absolute;right:-20px;bottom:-70px;height:680px}
+.conf{position:absolute;border-radius:3px}
+</style></head><body>
+<div class="rays"></div><div class="glow"></div>
+<div class="brand">SPORTS CRACK <b>· DAILY DUEL</b></div>
+<div class="score" id="score"></div>
+<div class="chip" id="chip"></div>
+<div class="tiles" id="tiles"></div>
+<div class="bar" id="bar"></div>
+<img class="tiger" id="tiger">
+<script>
+const q=new URLSearchParams(location.search);
+const s=Math.max(0,Math.min(5,+(q.get('s')||0))), k=q.get('k')||'0', generic=q.get('g')==='1';
+const CHIP=['BET YOU CAN BEAT ME','BET YOU CAN BEAT ME','BET YOU CAN BEAT ME','NICE ONE','SO CLOSE','PERFECT!'];
+const DARE=s<=2?"Bet you can beat me!":"Can you beat me?";
+const tiger=s>=4?'tiger_victory':'tiger_flex';
+document.getElementById('tiger').src='art/'+tiger+'.webp';
+if(s>=4)document.body.classList.add('big'); if(s===5)document.body.classList.add('gold');
+document.getElementById('score').innerHTML=s+'<small>/</small>5'.replace('<small>/</small>5','')+'<small>/5</small>'.replace(/^/,'');
+document.getElementById('score').innerHTML=s+'/5';
+const chipEl=document.getElementById('chip');
+if(s>=3)chipEl.textContent=CHIP[s]; else chipEl.style.display='none';
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+const tiles=document.getElementById('tiles');
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='t '+(i<s?'g':'x');if(i<s)d.innerHTML=CHK;tiles.appendChild(d)}
+const bar=document.getElementById('bar');
+let h='';
+if(+k>0){const lbl=q.get('kl')||k;h+=`<div class="streak"><i>🔥</i>${lbl} DAY STREAK</div>`}
+h+=`<div class="dare">${DARE}</div>`;
+bar.innerHTML=h;
+// deterministic confetti for 4-5
+if(s>=4){let seed=7+s;const r=()=>(seed=(seed*9301+49297)%233280)/233280;const cols=['#FFD21F','#58CC02','#ff4b4b','#43b9ff','#fff'];
+for(let i=0;i<(s===5?46:26);i++){const e=document.createElement('div');e.className='conf';const x=620+r()*560,y=r()*560;e.style.cssText=`left:${x}px;top:${y}px;width:${10+r()*12}px;height:${8+r()*10}px;background:${cols[i%5]};transform:rotate(${r()*360}deg);opacity:${.55+r()*.45}`;document.body.insertBefore(e,document.getElementById('tiger'))}}
+</script></body></html>

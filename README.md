@@ -18,7 +18,7 @@ so every Daily result is a real pre-rendered file:
 
 - App link: `/d/<correct>-<streak>/` (e.g. `/d/5-3/` = 5 of 5, 3 day streak). `correct` is 0..5. `streak` is one of 0-9, 10, 15, 20, 30, 50
   (the app rounds a longer streak DOWN to the nearest bucket; the image says "10+" etc. for buckets of 10 and up).
-- Each page has its own `og:title` ("5/5 on the Daily Duel. Can you beat me?"; the streak is on the image only) and `og:image` = `/og/d/<correct>-<streak>.jpg` (1200x630).
+- Each page has its own `og:title` ("5/5 on the Daily Duel! Can you beat me?"; the streak is on the image only) and `og:image` = `/og/d/<correct>-<streak>.jpg` (1200x630).
 - `/d/` (no score) still works for old links and shows the generic card (`og/daily.png`).
 - Regenerate everything: `node og-src/build_daily.mjs` (playwright + google-chrome; template `og-src/daily_result.html`,
   `ONLY=5-3,4-0 node og-src/build_daily.mjs` renders a subset). Keep `STREAKS` in sync with `STREAK_BUCKETS` in the app's `src/lib/share-links.ts`.

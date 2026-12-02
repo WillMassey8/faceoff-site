@@ -15,7 +15,7 @@ const ORIGIN = "https://willmassey8.github.io/faceoff-site";
 const only = process.env.ONLY; // e.g. "5-3,4-0" to render a subset
 
 // Plain words only (Will): score + Daily Duel + the dare. The streak shows on the image, never in the title.
-const titleFor = (s) => `${s}/5 on the Daily Duel. ${s <= 2 ? "Bet you can beat me!" : "Can you beat me?"}`;
+const titleFor = (s) => `${s}/5 on the Daily Duel! ${s <= 2 ? "Bet you can beat me!" : "Can you beat me?"}`;
 const headline = (s) => (s === 5 ? "Perfect score!" : s === 4 ? "So close to perfect!" : s === 3 ? "Nice run!" : "I'm warming up.");
 const label = (k) => (k >= 10 ? `${k}+` : String(k));
 
